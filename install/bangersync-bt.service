@@ -1,0 +1,14 @@
+# managed by bangersync
+[Unit]
+Description=Keep the bangersync Bluetooth speaker connected
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/bangersync-bt-keepalive @MAC@
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
